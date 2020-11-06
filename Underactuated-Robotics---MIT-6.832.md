@@ -31,5 +31,16 @@ https://youtu.be/nyqJJdhReiA
 
 https://youtu.be/h7nJ6ZL4Lf0
 
+# November 5, 2020
+
+Lecture: https://youtu.be/sL5KRBjrk6I
+
+Text: http://underactuated.mit.edu/acrobot.html
+
+- energy shaping controller for the simple pendulum
+- controller is attractive but not stable
+- intuition: E will be less than E_desired until it gets to the upright fixed point, u will be proportional to theta_dot. This means it will swing to one side until it reaches theta_dot = 0, then will pump energy through the control torque in the direction of increasing theta_dot as it swings down. 
+- after it reaches the fixed point, if it is perturbed it will swing all the way down and around the other side to get back to the fixed point. This is not the desired behaviour of a stable system, so we need LQR to balance when we're in the vicinity of the fixed point
+- use collocated partial feedback linearization for the cart-pole to simplify the dynamics. Then, design an energy shaping controller to stabilize the pendulum, with added PD terms to stabilize the cart itself (still switch to LQR at the top)
 
 
