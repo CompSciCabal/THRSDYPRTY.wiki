@@ -43,4 +43,16 @@ Text: http://underactuated.mit.edu/acrobot.html
 - after it reaches the fixed point, if it is perturbed it will swing all the way down and around the other side to get back to the fixed point. This is not the desired behaviour of a stable system, so we need LQR to balance when we're in the vicinity of the fixed point
 - use collocated partial feedback linearization for the cart-pole to simplify the dynamics. Then, design an energy shaping controller to stabilize the pendulum, with added PD terms to stabilize the cart itself (still switch to LQR at the top)
 
+## November 13, 2020
+
+Lecture: https://youtu.be/p0Dd0pUjpc8
+
+Text: http://underactuated.mit.edu/lyapunov.html#section1
+
+- how do we prove stability for nonlinear systems in general? Up to now we've just been looking at the 2D phase plots. We need a more rigorous method.
+- example with the damped pendulum: looking at the terms for energy and its derivative, it is clear that energy will never increase. When the derivative is zero, only the fixed points make up an invariant set. So as time goes to infinity, the system will come to rest at a fixed point.
+- Lyapunov's Direct Method: come up with a function V(x) that satisfies certain properties to prove stability
+- intuition for delta/epsilon definition of stability in the sense of Lyapunov: choose a sufficiently small delta so that the sublevel-set of V(x) for the largest value that V(x) takes in the delta ball is completely contained in the epsilon ball
+- LaSalle's theorem: lets us prove asymptotic stability even for systems where V(x) is only negative-semidefinite (like the pendulum)
+- compare Lyapunov definition with HJB equation: HJB requires solving a complicated PDE, Lyapunov just requires satisfying an inequality (much easier). Also, if we have an optimal cost-to-go function, that also serves as a Lyapunov function if the cost function is positive-semidefinite
 
