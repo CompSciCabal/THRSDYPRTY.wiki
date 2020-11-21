@@ -43,7 +43,7 @@ Text: http://underactuated.mit.edu/acrobot.html
 - after it reaches the fixed point, if it is perturbed it will swing all the way down and around the other side to get back to the fixed point. This is not the desired behaviour of a stable system, so we need LQR to balance when we're in the vicinity of the fixed point
 - use collocated partial feedback linearization for the cart-pole to simplify the dynamics. Then, design an energy shaping controller to stabilize the pendulum, with added PD terms to stabilize the cart itself (still switch to LQR at the top)
 
-## November 13, 2020
+## November 12, 2020
 
 Lecture: https://youtu.be/p0Dd0pUjpc8
 
@@ -56,3 +56,17 @@ Text: http://underactuated.mit.edu/lyapunov.html#section1
 - LaSalle's theorem: lets us prove asymptotic stability even for systems where V(x) is only negative-semidefinite (like the pendulum)
 - compare Lyapunov definition with HJB equation: HJB requires solving a complicated PDE, Lyapunov just requires satisfying an inequality (much easier). Also, if we have an optimal cost-to-go function, that also serves as a Lyapunov function if the cost function is positive-semidefinite
 
+# November 19, 2020
+
+Lecture: https://youtu.be/G0wL4pTjp7s
+
+Text: http://underactuated.mit.edu/lyapunov.html#section2
+
+- how do we verify that the Lyapunov conditions hold for all X?
+- and how would we even find a Lyapunov function in the first place for an arbitrary nonlinear system?
+- idea: just sample a lot of points
+- hard to generalize; let's try optimization instead
+- for linear systems, can specify problem using semi-definite programming (SDP), although it's overkill for since we can just check eigenvalues for linear systems
+- we can extend this idea from quadratic functions using SDP to polynomial functions using sum-of-squares optimization (SOS). This will let us work with more general nonlinear systems
+- important to note that there is a gap between the SOS polynomials and the positive polynomials, but this is still a very useful approach in practice
+- this approach is actually quite recent (~20 years)
