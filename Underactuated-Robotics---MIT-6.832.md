@@ -83,4 +83,4 @@ Text: http://underactuated.mit.edu/lyapunov.html#section2
 - using the S-procedure (similar to Lagrange multipliers), we can express a different SOS problem to prove stability for a region
 - we can abstract it to search for the largest sublevel set instead of just verifying one
 - we can also parameterize the dynamics to verify a minimum region of attraction of a range of uncertainty (robustness)
-- if we use the cost-to-go function, J(x), from LQR, we can now find the region that the linearization is stable for the nonlinear system
+- if we use the cost-to-go function, J(x), from LQR, we can now find the region that the linearization is stable for the nonlinear system. We would then know exactly when to switch from the energy shaping controller to the LQR controller for the pendulum, for example.
