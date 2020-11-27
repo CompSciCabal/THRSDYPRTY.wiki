@@ -56,7 +56,7 @@ Text: http://underactuated.mit.edu/lyapunov.html#section1
 - LaSalle's theorem: lets us prove asymptotic stability even for systems where V(x) is only negative-semidefinite (like the pendulum)
 - compare Lyapunov definition with HJB equation: HJB requires solving a complicated PDE, Lyapunov just requires satisfying an inequality (much easier). Also, if we have an optimal cost-to-go function, that also serves as a Lyapunov function if the cost function is positive-semidefinite
 
-# November 19, 2020
+## November 19, 2020
 
 Lecture: https://youtu.be/G0wL4pTjp7s
 
@@ -70,3 +70,17 @@ Text: http://underactuated.mit.edu/lyapunov.html#section2
 - we can extend this idea from quadratic functions using SDP to polynomial functions using sum-of-squares optimization (SOS). This will let us work with more general nonlinear systems
 - important to note that there is a gap between the SOS polynomials and the positive polynomials, but this is still a very useful approach in practice
 - this approach is actually quite recent (~20 years)
+
+## November 26, 2020
+
+Lecture: https://youtu.be/fwvaXfl9fFM
+
+Text: http://underactuated.mit.edu/lyapunov.html#section2
+
+- we've seen how to find Lyapunov functions using SOS optimization for polynomials, but what about the other nonlinear systems we've looked at? Aren't they non polynomial?
+- it turns out that pretty much all rigid body dynamics are polynomial (exception helical joints)
+- in practice, proving global stability is often not possible (or even desired)
+- using the S-procedure (similar to Lagrange multipliers), we can express a different SOS problem to prove stability for a region
+- we can abstract it to search for the largest sublevel set instead of just verifying one
+- we can also parameterize the dynamics to verify a minimum region of attraction of a range of uncertainty (robustness)
+- if we use the cost-to-go function, J(x), from LQR, we can now find the region that the linearization is stable for the nonlinear system
