@@ -84,3 +84,17 @@ Text: http://underactuated.mit.edu/lyapunov.html#section2
 - we can abstract it to search for the largest sublevel set instead of just verifying one
 - we can also parameterize the dynamics to verify a minimum region of attraction of a range of uncertainty (robustness)
 - if we use the cost-to-go function, J(x), from LQR, we can now find the region that the linearization is stable for the nonlinear system. We would then know exactly when to switch from the energy shaping controller to the LQR controller for the pendulum, for example.
+
+## December 3, 2020
+
+Lecture: https://youtu.be/ZTizHbj339w
+
+Text: http://underactuated.mit.edu/trajopt.html
+
+- Dynamic programming and LQR both aim to find a global "policy" for all state space. If we restrict ourselves to searching for a single trajectory from an initial condition we can make things easier
+- Direct transcription: treat x(t) and u(t) both as decision variables, subject to constraints on our dynamics (and possibly other constraints)
+- Direct shooting: only treat u(t) as a decision variable. Fewer variables, but potentially worse numerically
+- For linear systems these will be convex optimization problems. For nonlinear they are nonconvex.
+- For direct transcription, we don't actually need to integrate. Direct collocation allows us to get a solution with fewer function evaluations.
+- Direct collocation: treat x(t) and u(t) as decision variables again, but make u(t) a piecewise function of first order polynomials, and 3rd order for x(t). Then the only constraint is that the derivative at the midpoint of the cubic splines matches the dynamics
+- Nonlinear programming solvers: SNOPT, IPOPT, https://alphaville.github.io/optimization-engine/, https://jump.dev/
